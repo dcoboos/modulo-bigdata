@@ -53,3 +53,53 @@
 #### En Visual Studio Code, crea un nuevo archivo llamado usp_GetCustomerOrderSummary.sql.
 #### Abra el panel de Copilot Chat pulsando Ctrl+Alt+I (o seleccionando el icono de Copilot Chat).
 #### Asegúrese de que el modo esté configurado en "Preguntar" en la parte inferior izquierda del panel de chat del copiloto.
+![procedimientoalmacenado](images/procedimientoalmacenado.png)
+
+### Paso 6. Utilice Copilot para crear una vista que satisfaga las necesidades de su aplicación.
+
+#### Crea un nuevo archivo llamado vw_ProductSalesAnalysis.sql.
+#### En el panel de chat del copiloto, introduzca la siguiente indicación:
+
+código
+ Create a view named vw_ProductSalesAnalysis that shows:
+ - Product name and category
+ - Total quantity sold
+ - Total revenue
+ - Average sale price
+ - Number of orders containing this product
+    
+ Use the SalesLT schema tables and follow the T-SQL guidelines.
+![Crear Vista](images/crearVistaGithub.png)
+
+### Paso 7. Utilice Copilot para explicar el código existente.
+
+#### En el panel de conexión de SQL Server , expanda Vistas debajo de su base de datos. Haz clic con el botón derecho SalesLT.vGetAllCategoriesy selecciona Crear script . Seleccione todo el código de la vista en el editor. Abre el chat de Copilot y escribe:
+código
+ Explain what this view does and how the recursive CTE works
+
+![ExplicacionVista](images/explicacionvista.png)
+
+### Paso 8. Utilice Copilot para obtener sugerencias de optimización de consultas.
+
+Pídele a Copilot que te ayude a optimizar una consulta.
+
+Crea un nuevo archivo llamado query_optimization.sql.
+Escriba o pegue la siguiente consulta:
+
+SQL
+ SELECT *
+ FROM SalesLT.SalesOrderHeader h, SalesLT.SalesOrderDetail d, SalesLT.Product p
+ WHERE h.SalesOrderID = d.SalesOrderID
+ AND d.ProductID = p.ProductID
+ AND h.OrderDate > '2008-01-01'
+Seleccione la consulta y abra el chat de Copilot.
+Escriba la siguiente indicación:
+
+código
+ Review this query and suggest optimizations following best practices. Explain each improvement.
+Revisa las sugerencias de Copilot, que deben incluir:
+Conversión a la sintaxis ANSI JOIN explícita
+Reemplazar SELECT * con nombres de columna específicos
+Agregar prefijos de esquema
+Posible adición de índices
+![explicacion](images/explicacionSQL.png)
