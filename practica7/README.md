@@ -322,7 +322,7 @@ FETCH NEXT 5 ROWS ONLY;
 
 ## EJERCICIO 11
 
-´´´
+```
 SELECT
     titulo,
     duracion_seg,
@@ -334,8 +334,7 @@ SELECT
 FROM canciones
 WHERE artista_id = 5
 ORDER BY titulo;
-
-´´´
+```
 
 ## EJERCICIO 12
 
