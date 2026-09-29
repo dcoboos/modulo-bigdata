@@ -454,5 +454,12 @@ ORDER BY total_segundos DESC;
 
 ## EJERCICIO 20
 ```
+SELECT u.plan_suscripcion, r.tipo_contenido,COUNT(r.reproduccion_id) as totsl_reproducciones
+
+FROM dbo.reproducciones as r
+
+INNER JOIN dbo.usuarios as u
+ON u.usuario_id=r.usuario_id
+GROUP BY r.tipo_contenido,u.plan_suscripcion
 
 ```
