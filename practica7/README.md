@@ -1,7 +1,7 @@
 ## PRÁCTICA 7
 
 ### Paso 1. Crear la base de datos con nivel de compatibilidad 170
-
+```
 USE master;
 GO
 
@@ -22,7 +22,7 @@ SELECT name, compatibility_level
 FROM sys.databases
 WHERE name = N'SonoraDB';
 GO
-
+```
 ### Paso 3. Crear las tablas con sus claves primarias y foráneas
 
 ```sql
