@@ -338,29 +338,29 @@ ORDER BY titulo;
 
 ## EJERCICIO 12
 
-´´´
+```
 SELECT nombre,LEN(nombre) as longitud,CONCAT(nombre ,'(',pais,')' ) AS etiqueta
 from artistas
-´´´
+```
 
-´´´
+```
 SELECT nombre,
     nombre || ' (' || UPPER(pais) || ')' AS etiqueta,
     LEN(nombre) AS longitud
 FROM artistas
 ORDER BY nombre;
-´´´
+```
 
 ## EJERCICIO 13
 
-´´´
+```
 SELECT nombre_usuario,fecha_alta, DATEDIFF(DAY,fecha_alta,'20260924') AS dias_antiguedad 
 FROM dbo.usuarios
 ORDER BY fecha_alta ASC	
-´´´
+```
 
 ## EJERCICIO 14
-´´´
+```
 SELECT
     CAST(fecha_hora AS date) AS fecha,
     CAST(fecha_hora AS time(0)) AS hora,
@@ -368,10 +368,10 @@ SELECT
 FROM dbo.reproducciones
 WHERE usuario_id = 3
 ORDER BY fecha_hora;
-´´´
+```
 
 ## EJERCICIO 15
-´´´
+```
 SELECT 
 	COUNT(cancion_id) AS num_canciones,
 	MIN(duracion_seg) AS duracion_min,
@@ -381,11 +381,11 @@ SELECT
 
 FROM dbo.canciones
 
-´´´
+```
 
 ## EJERCICIO 16
 
-´´´
+```
 SELECT 
 	COUNT(*) AS total_filas,
 	COUNT(cancion_id) AS con_cancion,
@@ -394,7 +394,7 @@ SELECT
 
 FROM reproducciones
 
-´´´
+```
 
 La explicación de porque total_filas y con_cancion es distinto es porque el primero coge todos los datos, incluso los nulos, en cambio, con_cancion el count no acepta nulos
 
@@ -412,7 +412,7 @@ SELECT
 
 ## EJERCICIO 18
 
-´´´
+```
 SELECT
    
     CASE
@@ -432,11 +432,11 @@ CASE
         ELSE 'Larga'
         END
 ORDER BY num_canciones DESC,categoria ASC;
-´´´
+```
 
 ## EJERCICIO 19
 
-´´´
+```
 SELECT
     u.nombre_usuario,
     COUNT(*) AS numero_reproducciones,
@@ -449,7 +449,7 @@ GROUP BY u.usuario_id, u.nombre_usuario
 HAVING COUNT(*) > 3
    AND SUM(r.segundos_escuchados) > 800
 ORDER BY total_segundos DESC;
-´´´
+```
 
 ## EJERCICIO 20
 ```
@@ -461,4 +461,340 @@ INNER JOIN dbo.usuarios as u
 ON u.usuario_id=r.usuario_id
 GROUP BY r.tipo_contenido,u.plan_suscripcion
 
+```
+
+## EJERCICIO 21
+
+```
+SELECT 
+a.nombre,
+c.titulo,
+g.nombre
+
+FROM dbo.artistas AS a
+
+INNER JOIN dbo.canciones AS c
+ON a.artista_id=c.artista_id
+INNER JOIN dbo.generos AS g
+ON a.genero_id=g.genero_id
+where a.pais='ES'
+ORDER BY a.nombre,c.titulo
+```
+
+## EJERCICIO 22
+```
+SELECT 
+r.fecha_hora,u.nombre_usuario,c.titulo,a.nombre as artista
+
+FROM dbo.reproducciones AS r
+INNER JOIN dbo.usuarios AS u
+ON u.usuario_id=r.usuario_id
+INNER JOIN dbo.canciones as c
+ON c.cancion_id=r.cancion_id
+INNER JOIN dbo.artistas AS a
+ON a.artista_id=c.artista_id
+
+where r.fecha_hora >='2026-09-16 00:00:00' and r.fecha_hora<='2026-09-16 23:59:59'
+```
+
+## EJERCICIO 23
+```
+SELECT 
+r.fecha_hora,u.nombre_usuario,COALESCE(c.titulo,'(Anuncio)'),COALESCE(a.nombre,'-') as artista
+
+FROM dbo.reproducciones AS r
+INNER JOIN dbo.usuarios AS u
+ON u.usuario_id=r.usuario_id
+LEFT JOIN dbo.canciones as c
+ON c.cancion_id=r.cancion_id
+LEFT JOIN dbo.artistas AS a
+ON a.artista_id=c.artista_id
+
+where r.fecha_hora >='2026-09-16 00:00:00' and r.fecha_hora<='2026-09-16 23:59:59'
+```
+
+## EJERCICIO 24
+
+```
+SELECT 
+	u.nombre_usuario,u.plan_suscripcion,u.fecha_alta
+
+FROM dbo.usuarios AS u
+
+LEFT JOIN dbo.reproducciones AS r
+ON u.usuario_id=r.usuario_id
+where r.usuario_id IS NULL
+```
+
+## EJERCICIO 25
+```
+SELECT
+    a.nombre AS artista,
+    COUNT(r.cancion_id) AS reproducciones
+FROM artistas AS a
+LEFT JOIN canciones AS c
+    ON a.artista_id = c.artista_id
+LEFT JOIN reproducciones AS r
+    ON c.cancion_id = r.cancion_id
+GROUP BY a.artista_id, a.nombre
+ORDER BY reproducciones DESC, a.nombre ASC;
+```
+
+## EJERCICIO 26
+```
+SELECT e.nombre,e.puesto,COALESCE(j.nombre,'(sin jefe)') as jefe
+
+
+FROM empleados AS e
+
+LEFT JOIN dbo.empleados as j
+ON j.empleado_id=e.jefe_id
+```
+
+## EJERCICIO 27
+```
+SELECT
+    g.nombre AS genero,
+    COUNT(r.reproduccion_id) AS reproducciones,
+    CAST(SUM(r.segundos_escuchados) / 60.0 AS DECIMAL(10, 1))
+        AS minutos_escuchados
+FROM dbo.reproducciones AS r
+INNER JOIN dbo.canciones AS c
+    ON r.cancion_id = c.cancion_id
+INNER JOIN dbo.generos AS g
+    ON c.genero_id = g.genero_id
+GROUP BY g.genero_id, g.nombre
+HAVING COUNT(r.reproduccion_id) > 3
+ORDER BY reproducciones DESC;
+
+```
+
+## EJERCICIO 28
+```
+SELECT a.pais
+FROM artistas AS a
+UNION 
+SELECT u.pais
+FROM usuarios AS u
+```
+**CON UNION ALL**
+```
+SELECT a.pais
+FROM artistas AS a
+UNION ALL
+SELECT u.pais
+FROM usuarios AS u
+
+```
+La diferencia es que el UNION ALL une todos los resultados independientemente de que esté repetido o no, en cambio UNION no repite.
+
+## EJERCICIO 29
+```
+CREATE TABLE dbo.playlists (
+    playlist_id INT IDENTITY(1,1) NOT NULL,
+    usuario_id INT NOT NULL,
+    nombre NVARCHAR(100) NOT NULL,
+    es_publica BIT NOT NULL
+        CONSTRAINT DF_playlists_es_publica DEFAULT (0),
+    fecha_creacion DATETIME2(0) NOT NULL
+        CONSTRAINT DF_playlists_fecha_creacion DEFAULT (SYSDATETIME()),
+
+    CONSTRAINT PK_playlists
+        PRIMARY KEY (playlist_id),
+
+    CONSTRAINT FK_playlists_usuarios
+        FOREIGN KEY (usuario_id)
+        REFERENCES dbo.usuarios (usuario_id)
+);
+```
+
+## EJERCICIO 30
+```
+CREATE TABLE dbo.playlist_canciones (
+    playlist_id INT NOT NULL,
+    cancion_id INT NOT NULL,
+    fecha_agregada DATETIME2(0) NOT NULL
+        CONSTRAINT DF_playlist_canciones_fecha_agregada
+        DEFAULT (SYSDATETIME()),
+
+    CONSTRAINT FK_playlist_canciones_playlists
+        FOREIGN KEY (playlist_id)
+        REFERENCES dbo.playlists (playlist_id),
+
+    CONSTRAINT FK_playlist_canciones_canciones
+        FOREIGN KEY (cancion_id)
+        REFERENCES dbo.canciones (cancion_id)
+);
+```
+**SE ME OLVIDÓ AÑADIR ESTA RESTRICCION(La clave primaria es compuesta (playlist_id, cancion_id): una canción no puede estar dos veces en la misma playlist.):**
+```
+ALTER TABLE dbo.playlist_canciones
+ADD CONSTRAINT PK_playlist_canciones
+    PRIMARY KEY (playlist_id, cancion_id);
+```
+
+## EJERCICIO 31
+```
+ALTER TABLE dbo.playlists
+ADD descripcion NVARCHAR(200) NULL
+
+ALTER TABLE dbo.playlists
+ADD CONSTRAINT CK_playlists_nombre
+    CHECK (LEN(nombre) >= 3);
+```
+
+```
+SELECT
+    COLUMN_NAME,
+    DATA_TYPE,
+    CHARACTER_MAXIMUM_LENGTH,
+    IS_NULLABLE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'dbo'
+  AND TABLE_NAME = 'playlists'
+ORDER BY ORDINAL_POSITION;
+```
+
+## EJERCICIO 32
+```
+INSERT INTO dbo.playlists(usuario_id,nombre)
+VALUES(1,'Perreo Mañanero')
+
+INSERT INTO dbo.playlists(usuario_id,nombre)
+VALUES(2,'Rock para currar')
+
+INSERT INTO dbo.playlists(usuario_id,nombre)
+VALUES(3,'Code & Techno')
+
+SELECT * FROM playlists
+```
+
+## EJERCICIO 33
+```
+INSERT INTO playlist_canciones(playlist_id,cancion_id)
+VALUES(1,103)
+INSERT INTO playlist_canciones(playlist_id,cancion_id)
+VALUES(1,104)
+INSERT INTO playlist_canciones(playlist_id,cancion_id)
+VALUES(1,113)
+
+
+INSERT INTO playlist_canciones(playlist_id,cancion_id)
+VALUES(2,106)
+INSERT INTO playlist_canciones(playlist_id,cancion_id)
+VALUES(2,107)
+INSERT INTO playlist_canciones(playlist_id,cancion_id)
+VALUES(2,110)
+
+
+INSERT INTO dbo.playlist_canciones (playlist_id, cancion_id)
+SELECT
+    3,
+    c.cancion_id
+FROM dbo.canciones AS c
+INNER JOIN dbo.generos AS g
+    ON c.genero_id = g.genero_id
+WHERE g.nombre IN (N'House', N'Techno');
+```
+
+## EJERCICIO 34
+```
+INSERT INTO playlist_canciones(playlist_id,cancion_id)
+VALUES(1,103)
+Mens. 2627, Nivel 14, Estado 1, Línea 1
+Infracción de la restricción PRIMARY KEY 'PK_playlist_canciones'. No se puede insertar una clave duplicada en el objeto 'dbo.playlist_canciones'.
+```
+```
+INSERT INTO playlist_canciones(playlist_id,cancion_id)
+VALUES(1,999)
+
+Mens. 547, Nivel 16, Estado 0, Línea 1
+Instrucción INSERT en conflicto con la restricción FOREIGN KEY 'FK_playlist_canciones_canciones'. El conflicto ha aparecido en la base de datos 'SonoraDB', tabla 'dbo.canciones', column 'cancion_id'.
+
+```
+
+## EJERCICIO 35
+```
+UPDATE playlist
+SET descripcion='Guitarras para la oficina'
+WHERE playlist_id=2
+```
+
+```
+UPDATE dbo.playlists
+SET es_publica=1
+UPDATE p
+SET p.es_publica = 1
+FROM dbo.playlists AS p
+INNER JOIN dbo.usuarios AS u
+    ON p.usuario_id = u.usuario_id
+WHERE u.plan_suscripcion = N'Premium'; 
+```
+## EJERCICIO 36
+```
+SELECT p.playlist_id,u.nombre_usuario,p.nombre,p.es_publica,COUNT(pc.cancion_id) as num_canciones
+FROM dbo.playlists as p
+INNER JOIN dbo.usuarios as u
+ON u.usuario_id=p.usuario_id
+INNER JOIN dbo.playlist_canciones as pc
+ON pc.playlist_id=p.playlist_id
+
+GROUP BY u.nombre_usuario,p.playlist_id,p.nombre,p.es_publica
+```
+
+## EJERCICIO 37
+```
+DELETE FROM playlist_canciones
+where playlist_id=2 and cancion_id=110
+```
+
+```
+DELETE FROM playlists
+where playlist_id=3
+```
+
+## EJERCICIO 38
+```
+BEGIN TRANSACTION;
+
+UPDATE dbo.usuarios
+SET plan_suscripcion = N'Premium'
+WHERE usuario_id = 2;
+
+-- Comprobar el cambio dentro de la transacción
+SELECT usuario_id, nombre_usuario, plan_suscripcion
+FROM dbo.usuarios
+WHERE usuario_id = 2;
+```
+
+DESPUES SE HACE ROLLBACK TRANSACTION Y CONSULTAMOS PARA VER QUE ESTÁ TODO BIEN
+```
+BEGIN TRANSACTION;
+
+UPDATE dbo.usuarios
+SET plan_suscripcion = N'Premium'
+WHERE usuario_id = 2;
+
+-- Comprobar el cambio dentro de la transacción
+SELECT usuario_id, nombre_usuario, plan_suscripcion
+FROM dbo.usuarios
+WHERE usuario_id = 2;
+
+ROLLBACK TRANSACTION
+
+-- Comprobar el cambio SIN la transacción
+SELECT usuario_id, nombre_usuario, plan_suscripcion
+FROM dbo.usuarios
+WHERE usuario_id = 2;
+```
+## EJERCICIO 39
+
+```
+DROP TABLE playlist_canciones
+
+DROP TABLE playlists
+
+SELECT name AS nombre_tabla
+FROM sys.tables
+ORDER BY name ASC;
 ```
