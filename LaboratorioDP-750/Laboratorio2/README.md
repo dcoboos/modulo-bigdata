@@ -1,4 +1,4 @@
-#LABORATORIO 2
+# LABORATORIO 2
 
 ### Limitación en la creación de un clúster en Azure Databricks
 
