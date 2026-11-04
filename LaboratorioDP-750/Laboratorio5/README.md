@@ -14,11 +14,20 @@ Seleccione la tabla vehicle_telemetry .
 Seleccione la pestaña Linaje .
 Seleccione Ver gráfico de linaje para abrir la visualización interactiva del linaje.
 Observe las relaciones aguas arriba y aguas abajo. Note que el gráfico muestra:
+![3](images/3.png)
 
 ¿Qué cuadernos o trabajos escribieron en la mesa?
+
+**El cuaderno 5 creado anteriormente**
 ¿Qué tablas o vistas posteriores dependen de ella?
 Ver linaje a nivel de columna
+![2](images/2.png)
 Sin salir de la pestaña Linaje , seleccione el nodo de la tabla service_records .
+
+**A partir de este paso no puedo hacerlo debido a que por un error del codigo del ejercicio no se crean las tablas correspondientes al ejercicio**
+
+![4](images/4.png)
+
 Seleccione una columna (por ejemplo, vehicle_id ) para explorar a qué columnas anteriores se remonta.
 Ver historial de la tabla
 Navegue hasta la tabla vehicle_telemetry en el Explorador de catálogos.
