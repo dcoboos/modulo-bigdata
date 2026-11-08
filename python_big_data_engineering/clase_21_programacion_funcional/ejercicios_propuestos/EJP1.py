@@ -77,3 +77,17 @@ print(descontar_10(100))  # 90.0
 costes_con_descuento = {envio.envio_id : crear_descuento(10)(envio.calcular_coste()) for envio in envios if envio.calcular_coste()>=12 }
 
 print(f"Los costes con descuento son: {costes_con_descuento}")
+
+
+coste_por_envio={envio.envio_id:envio.calcular_coste() for envio in envios}
+
+for envio_id,coste in coste_por_envio.items():
+    print(f"El coste del envio {envio_id} es: {coste}")
+
+print(f"Los envios mas caros son: {envios_caros}")
+
+print(f"Los tipos de envio son: {tipos_envio}")
+
+print(f"Los costes por envio son: {costes_por_envio}")
+
+print(f"Los costes con descuento son: {costes_con_descuento}")
