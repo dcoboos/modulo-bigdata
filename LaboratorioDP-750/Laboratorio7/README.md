@@ -26,4 +26,4 @@ Abra el cuaderno importado y, en el selector de computación de la parte superio
 
 [Ver notebook resuelto](07-ingest-data-into-unity-catalog.ipynb)
 
-Incluye los cuatro ejercicios completos: estructura de Unity Catalog, ingesta con PySpark, COPY INTO y resumen con CTAS, e ingesta incremental con Auto Loader y comprobación de idempotencia. Importa el archivo resuelto en Databricks y ejecuta sus celdas en orden. Requiere Unity Catalog y almacenamiento administrado configurado. Pendiente de ejecución en Databricks.
+
