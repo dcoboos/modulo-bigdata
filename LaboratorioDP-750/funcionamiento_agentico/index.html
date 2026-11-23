@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resultados recientes de MotoGP: podios, tiempos y puntos de Qatar y Malasia 2026.">
+  <title>Apex — Resultados MotoGP</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#resultados">Saltar a los resultados</a>
+  <header class="header wrap">
+    <a class="brand" href="index.html" aria-label="Apex, inicio"><span class="brand-icon">///</span> APEX<span class="brand-sub">MOTO RACING</span></a>
+    <nav aria-label="Principal"><a class="active" href="#resultados">Resultados</a><a href="#carreras">Últimas carreras</a><a href="#fuentes">Fuentes</a></nav>
+    <span class="season">TEMPORADA <strong>2026</strong></span>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span></span> EL FIN DE SEMANA, EN DATOS</p><h1>Cada curva.<br>Cada <em>resultado.</em></h1><p class="intro">Todo lo que pasó al caer la bandera a cuadros.<br>Los últimos resultados de MotoGP, en un solo lugar.</p><a class="primary" href="#resultados">Explorar resultados</a></div>
+      <div class="track-art" aria-hidden="true"><span class="track-caption">FULL THROTTLE. FULL FOCUS.</span><svg viewBox="0 0 600 340" fill="none"><defs><linearGradient id="track" x1="0" y1="0" x2="600" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="#ff343b"/><stop offset="1" stop-color="#7d1826"/></linearGradient></defs><path class="track-shadow" d="M95 215 L170 92 Q186 65 220 86 L280 125 Q296 135 314 119 L354 80 Q379 57 408 84 L509 187 Q537 217 504 239 L459 268 Q437 281 411 263 L367 231 Q350 216 328 238 L285 278 Q264 299 239 281 L208 257 Q195 245 178 256 L143 278 Q118 293 99 270 Q82 251 95 215Z"/><path stroke="url(#track)" stroke-width="8" stroke-linejoin="round" d="M95 215 L170 92 Q186 65 220 86 L280 125 Q296 135 314 119 L354 80 Q379 57 408 84 L509 187 Q537 217 504 239 L459 268 Q437 281 411 263 L367 231 Q350 216 328 238 L285 278 Q264 299 239 281 L208 257 Q195 245 178 256 L143 278 Q118 293 99 270 Q82 251 95 215Z"/><path d="M126 150l22 13m-17-23 23 13" stroke="#fff" stroke-width="5"/><circle cx="140" cy="156" r="12" fill="#ff343b"/><circle cx="140" cy="156" r="5" fill="white"/></svg><span class="art-label">LA PASIÓN NO SE DETIENE<span>MOTOGP / 2026</span></span></div>
+    </section>
+    <section id="carreras" class="recent"><div class="section-heading"><h2>En el retrovisor</h2><span>Últimos grandes premios con resultados consultados</span></div><div class="race-cards" id="race-cards"></div></section>
+    <section id="resultados" class="results-section">
+      <div class="section-heading results-title"><div><p class="eyebrow">RESULTADOS DEL GRAN PREMIO</p><h2 id="race-title"></h2><p id="race-meta" class="muted"></p></div><label class="select-label">Gran premio<select id="race-select" aria-label="Seleccionar gran premio"></select></label></div>
+      <div class="session-tabs" role="group" aria-label="Tipo de sesión"><button type="button" data-session="race" aria-pressed="true">Carrera principal</button><button type="button" data-session="sprint" aria-pressed="false">Sprint</button><span id="session-date"></span></div>
+      <div class="podium" id="podium" aria-label="Podio de la sesión"></div>
+      <div class="classification"><div class="table-toolbar"><div><h3>Clasificación de la sesión</h3><p id="coverage" class="muted"></p></div><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Buscar piloto o equipo…" aria-label="Buscar piloto o equipo"></label></div><div class="table-scroll"><table><caption class="sr-only">Posiciones, pilotos, equipos, tiempos y puntos de la sesión seleccionada</caption><thead><tr><th scope="col">POS.</th><th scope="col">PILOTO</th><th scope="col">EQUIPO</th><th scope="col">TIEMPO / DIF.</th><th scope="col">PTS.</th></tr></thead><tbody id="result-rows"></tbody></table></div><p id="empty" hidden>No hay pilotos que coincidan con tu búsqueda.</p><p class="table-note">Los tiempos con + indican la diferencia respecto al ganador. DNF: no terminó · DNS: no tomó la salida.</p></div>
+    </section>
+    <aside class="source-panel" id="fuentes"><div><h3>Datos claros. Pasión intacta.</h3><p>Consulta local del 21 de noviembre de 2026. No son resultados en directo ni se actualizan automáticamente. Cada sesión indica la cobertura disponible.</p></div><div><a id="source-link" target="_blank" rel="noopener noreferrer">Ver fuente de esta carrera</a><a href="https://www.motogp.com/es/gp-results" target="_blank" rel="noopener noreferrer">Consultar MotoGP oficial</a></div></aside>
+  </main>
+  <footer class="wrap"><a class="brand" href="index.html"><span class="brand-icon">///</span> APEX</a><p>Hecho para quienes viven cada vuelta.</p><span>Proyecto independiente · Sin afiliación a MotoGP</span></footer>
+</body>
+</html>

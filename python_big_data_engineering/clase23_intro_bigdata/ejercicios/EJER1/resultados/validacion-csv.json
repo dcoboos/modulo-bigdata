@@ -1,0 +1,13 @@
+{
+    "archivo":  "ventas_20261123_164551.csv",
+    "rutaAzure":  "datalake/raw/ventas/fecha_carga=2026-11-23/ventas_20261123_164551.csv",
+    "filas":  30,
+    "columnas":  31,
+    "ventaIdsUnicos":  30,
+    "contieneFechaExtraccionUtc":  true,
+    "fechasExtraccionDistintas":  [
+                                      "2026-11-23 16:46:03.6857317"
+                                  ],
+    "bytes":  11316,
+    "sha256":  "f2bdaba6165c906160d8bbace6fb809b4350c3ea27f947cb1e1b64fd93e849c3"
+}

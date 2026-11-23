@@ -1,0 +1,72 @@
+{
+  "name": "pl_sql_ventas_to_adls_raw",
+  "properties": {
+    "description": "Ejercicio 1: copia completa de 30 lineas de ventas a la zona raw, sin agregaciones.",
+    "activities": [
+      {
+        "name": "cp_vw_ventas_to_raw",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": "SELECT *, SYSUTCDATETIME() AS FechaExtraccionUtc FROM etl.vw_ventas_extraccion;",
+            "queryTimeout": "00:10:00",
+            "partitionOption": "None"
+          },
+          "sink": {
+            "type": "DelimitedTextSink",
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            },
+            "formatSettings": {
+              "type": "DelimitedTextWriteSettings",
+              "quoteAllText": true,
+              "fileExtension": ".csv"
+            }
+          },
+          "enableStaging": false,
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": false,
+              "treatBooleanAsNumber": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "referenceName": "ds_sql_vw_ventas_extraccion",
+            "type": "DatasetReference"
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "ds_adls_raw_ventas_csv",
+            "type": "DatasetReference",
+            "parameters": {
+              "pDirectorio": {
+                "value": "@concat('raw/ventas/fecha_carga=',formatDateTime(utcNow(),'yyyy-MM-dd'))",
+                "type": "Expression"
+              },
+              "pArchivo": {
+                "value": "@concat('ventas_',formatDateTime(utcNow(),'yyyyMMdd_HHmmss'),'.csv')",
+                "type": "Expression"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "annotations": []
+  }
+}

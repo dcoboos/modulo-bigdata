@@ -1,0 +1,56 @@
+{
+    "estado":  "validacion local de entrada; no cargado en Cosmos DB",
+    "documentos":  30,
+    "identificadoresUnicos":  30,
+    "usuarios":  10,
+    "conteosPorTipo":  [
+                           {
+                               "evento":  "page_view",
+                               "documentos":  9
+                           },
+                           {
+                               "evento":  "click",
+                               "documentos":  6
+                           },
+                           {
+                               "evento":  "add_to_cart",
+                               "documentos":  3
+                           },
+                           {
+                               "evento":  "purchase",
+                               "documentos":  1
+                           },
+                           {
+                               "evento":  "search",
+                               "documentos":  2
+                           },
+                           {
+                               "evento":  "login",
+                               "documentos":  3
+                           },
+                           {
+                               "evento":  "logout",
+                               "documentos":  1
+                           },
+                           {
+                               "evento":  "error",
+                               "documentos":  1
+                           },
+                           {
+                               "evento":  "wishlist_add",
+                               "documentos":  1
+                           },
+                           {
+                               "evento":  "chat_open",
+                               "documentos":  1
+                           },
+                           {
+                               "evento":  "chat_close",
+                               "documentos":  1
+                           },
+                           {
+                               "evento":  "remove_from_cart",
+                               "documentos":  1
+                           }
+                       ]
+}

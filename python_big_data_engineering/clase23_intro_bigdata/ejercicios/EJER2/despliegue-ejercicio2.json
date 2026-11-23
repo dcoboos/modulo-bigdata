@@ -1,0 +1,340 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "type": "string",
+      "defaultValue": "germanywestcentral"
+    }
+  },
+  "variables": {
+    "cosmosName": "cosmos-practica2-dc231126",
+    "storageName": "stadlspractica2dc231126",
+    "factoryName": "adf-practica2-dc231126"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts",
+      "apiVersion": "2023-04-15",
+      "name": "[variables('cosmosName')]",
+      "location": "[parameters('location')]",
+      "kind": "GlobalDocumentDB",
+      "tags": {
+        "clase": "23",
+        "ejercicio": "2",
+        "entorno": "laboratorio"
+      },
+      "properties": {
+        "databaseAccountOfferType": "Standard",
+        "enableFreeTier": true,
+        "capacity": {
+          "totalThroughputLimit": 1000
+        },
+        "consistencyPolicy": {
+          "defaultConsistencyLevel": "Session"
+        },
+        "locations": [
+          {
+            "locationName": "[parameters('location')]",
+            "failoverPriority": 0,
+            "isZoneRedundant": false
+          }
+        ],
+        "enableAutomaticFailover": false,
+        "enableMultipleWriteLocations": false,
+        "publicNetworkAccess": "Enabled",
+        "disableLocalAuth": false
+      }
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases",
+      "apiVersion": "2023-04-15",
+      "name": "[concat(variables('cosmosName'),'/db-eventos')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmosName'))]"
+      ],
+      "properties": {
+        "resource": {
+          "id": "db-eventos"
+        },
+        "options": {}
+      }
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers",
+      "apiVersion": "2023-04-15",
+      "name": "[concat(variables('cosmosName'),'/db-eventos/eventos')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases', variables('cosmosName'), 'db-eventos')]"
+      ],
+      "properties": {
+        "resource": {
+          "id": "eventos",
+          "partitionKey": {
+            "paths": [
+              "/usuario_id"
+            ],
+            "kind": "Hash",
+            "version": 2
+          }
+        },
+        "options": {
+          "throughput": 400
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('storageName')]",
+      "location": "[parameters('location')]",
+      "kind": "StorageV2",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "tags": {
+        "clase": "23",
+        "ejercicio": "2",
+        "entorno": "laboratorio"
+      },
+      "properties": {
+        "isHnsEnabled": true,
+        "accessTier": "Hot",
+        "allowBlobPublicAccess": false,
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_2"
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-05-01",
+      "name": "[concat(variables('storageName'),'/default/datalake')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageName'))]"
+      ],
+      "properties": {
+        "publicAccess": "None"
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories",
+      "apiVersion": "2018-06-01",
+      "name": "[variables('factoryName')]",
+      "location": "[parameters('location')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "tags": {
+        "clase": "23",
+        "ejercicio": "2",
+        "entorno": "laboratorio"
+      },
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments",
+      "apiVersion": "2021-10-15",
+      "name": "[concat(variables('cosmosName'),'/',guid(resourceGroup().id,variables('factoryName'),'cosmos-reader'))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories', variables('factoryName'))]",
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers', variables('cosmosName'), 'db-eventos', 'eventos')]"
+      ],
+      "properties": {
+        "principalId": "[reference(resourceId('Microsoft.DataFactory/factories', variables('factoryName')), '2018-06-01', 'Full').identity.principalId]",
+        "roleDefinitionId": "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlRoleDefinitions',variables('cosmosName'),'00000000-0000-0000-0000-000000000001')]",
+        "scope": "[resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmosName'))]"
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceGroup().id,variables('factoryName'),'datalake-contributor')]",
+      "scope": "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageName'), 'default', 'datalake')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories', variables('factoryName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageName'), 'default', 'datalake')]"
+      ],
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions','ba92f5b4-2d11-453d-a403-e96b0029c9fe')]",
+        "principalId": "[reference(resourceId('Microsoft.DataFactory/factories', variables('factoryName')), '2018-06-01', 'Full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(variables('factoryName'),'/ls_cosmos_eventos')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories', variables('factoryName'))]",
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers', variables('cosmosName'), 'db-eventos', 'eventos')]"
+      ],
+      "properties": {
+        "type": "CosmosDb",
+        "typeProperties": {
+          "accountEndpoint": "[concat('https://',variables('cosmosName'),'.documents.azure.com:443/')]",
+          "database": "db-eventos"
+        },
+        "annotations": []
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(variables('factoryName'),'/ls_adls_practica2')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories', variables('factoryName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageName'))]"
+      ],
+      "properties": {
+        "type": "AzureBlobFS",
+        "typeProperties": {
+          "url": "[concat('https://',variables('storageName'),'.dfs.core.windows.net')]"
+        },
+        "annotations": []
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(variables('factoryName'),'/ds_cosmos_eventos')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices',variables('factoryName'),'ls_cosmos_eventos')]"
+      ],
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "ls_cosmos_eventos",
+          "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "CosmosDbSqlApiCollection",
+        "schema": [],
+        "typeProperties": {
+          "collectionName": "eventos"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(variables('factoryName'),'/ds_adls_raw_eventos_json')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices',variables('factoryName'),'ls_adls_practica2')]"
+      ],
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "ls_adls_practica2",
+          "type": "LinkedServiceReference"
+        },
+        "parameters": {
+          "pDirectorio": {
+            "type": "string",
+            "defaultValue": "raw/eventos"
+          },
+          "pArchivo": {
+            "type": "string",
+            "defaultValue": "eventos.json"
+          }
+        },
+        "annotations": [],
+        "type": "Json",
+        "typeProperties": {
+          "location": {
+            "type": "AzureBlobFSLocation",
+            "fileSystem": "datalake",
+            "folderPath": {
+              "value": "@dataset().pDirectorio",
+              "type": "Expression"
+            },
+            "fileName": {
+              "value": "@dataset().pArchivo",
+              "type": "Expression"
+            }
+          },
+          "encodingName": "UTF-8"
+        },
+        "schema": {}
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(variables('factoryName'),'/pl_cosmos_eventos_to_adls_raw')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/datasets',variables('factoryName'),'ds_cosmos_eventos')]",
+        "[resourceId('Microsoft.DataFactory/factories/datasets',variables('factoryName'),'ds_adls_raw_eventos_json')]"
+      ],
+      "properties": {
+        "activities": [
+          {
+            "name": "cp_eventos_to_raw",
+            "type": "Copy",
+            "dependsOn": [],
+            "policy": {
+              "timeout": "0.01:00:00",
+              "retry": 1,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": false,
+              "secureInput": false
+            },
+            "userProperties": [],
+            "typeProperties": {
+              "source": {
+                "type": "CosmosDbSqlApiSource",
+                "query": "SELECT * FROM c",
+                "preferredRegions": []
+              },
+              "sink": {
+                "type": "JsonSink",
+                "storeSettings": {
+                  "type": "AzureBlobFSWriteSettings"
+                },
+                "formatSettings": {
+                  "type": "JsonWriteSettings",
+                  "filePattern": "setOfObjects"
+                }
+              },
+              "enableStaging": false
+            },
+            "inputs": [
+              {
+                "referenceName": "ds_cosmos_eventos",
+                "type": "DatasetReference"
+              }
+            ],
+            "outputs": [
+              {
+                "referenceName": "ds_adls_raw_eventos_json",
+                "type": "DatasetReference",
+                "parameters": {
+                  "pDirectorio": {
+                    "value": "@concat('raw/eventos/fecha_carga=',formatDateTime(utcNow(),'yyyy-MM-dd'))",
+                    "type": "Expression"
+                  },
+                  "pArchivo": {
+                    "value": "@concat('eventos_',formatDateTime(utcNow(),'yyyyMMdd_HHmmss'),'.json')",
+                    "type": "Expression"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "annotations": []
+      }
+    }
+  ],
+  "outputs": {
+    "cosmosAccount": {
+      "type": "string",
+      "value": "[variables('cosmosName')]"
+    },
+    "dataFactory": {
+      "type": "string",
+      "value": "[variables('factoryName')]"
+    },
+    "storageAccount": {
+      "type": "string",
+      "value": "[variables('storageName')]"
+    }
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "type": "string",
+      "defaultValue": "germanywestcentral"
+    }
+  },
+  "variables": {
+    "blobName": "stblobpractica3dc231126",
+    "storageName": "stadlspractica3dc231126",
+    "factoryName": "adf-practica3-dc231126"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('blobName')]",
+      "location": "[parameters('location')]",
+      "kind": "StorageV2",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "tags": {
+        "clase": "23",
+        "ejercicio": "3",
+        "entorno": "laboratorio"
+      },
+      "properties": {
+        "isHnsEnabled": false,
+        "accessTier": "Hot",
+        "allowBlobPublicAccess": false,
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_2"
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-05-01",
+      "name": "[concat(variables('blobName'),'/default/historico')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts',variables('blobName'))]"
+      ],
+      "properties": {
+        "publicAccess": "None"
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('storageName')]",
+      "location": "[parameters('location')]",
+      "kind": "StorageV2",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "tags": {
+        "clase": "23",
+        "ejercicio": "3",
+        "entorno": "laboratorio"
+      },
+      "properties": {
+        "isHnsEnabled": true,
+        "accessTier": "Hot",
+        "allowBlobPublicAccess": false,
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_2"
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-05-01",
+      "name": "[concat(variables('storageName'),'/default/datalake')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts',variables('storageName'))]"
+      ],
+      "properties": {
+        "publicAccess": "None"
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories",
+      "apiVersion": "2018-06-01",
+      "name": "[variables('factoryName')]",
+      "location": "[parameters('location')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "tags": {
+        "clase": "23",
+        "ejercicio": "3",
+        "entorno": "laboratorio"
+      },
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceGroup().id,variables('factoryName'),'blob-reader')]",
+      "scope": "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers',variables('blobName'),'default','historico')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories',variables('factoryName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers',variables('blobName'),'default','historico')]"
+      ],
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions','2a2b9908-6ea1-4ae2-8e65-a410df84e7d1')]",
+        "principalId": "[reference(resourceId('Microsoft.DataFactory/factories',variables('factoryName')),'2018-06-01','Full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceGroup().id,variables('factoryName'),'lake-contributor')]",
+      "scope": "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers',variables('storageName'),'default','datalake')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories',variables('factoryName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers',variables('storageName'),'default','datalake')]"
+      ],
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions','ba92f5b4-2d11-453d-a403-e96b0029c9fe')]",
+        "principalId": "[reference(resourceId('Microsoft.DataFactory/factories',variables('factoryName')),'2018-06-01','Full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(variables('factoryName'),'/ls_blob_historico_practica3')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories',variables('factoryName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts',variables('blobName'))]"
+      ],
+      "properties": {
+        "type": "AzureBlobStorage",
+        "typeProperties": {
+          "serviceEndpoint": "[concat('https://',variables('blobName'),'.blob.core.windows.net/')]"
+        },
+        "annotations": []
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(variables('factoryName'),'/ls_adls_practica3')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories',variables('factoryName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts',variables('storageName'))]"
+      ],
+      "properties": {
+        "type": "AzureBlobFS",
+        "typeProperties": {
+          "url": "[concat('https://',variables('storageName'),'.dfs.core.windows.net')]"
+        },
+        "annotations": []
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(variables('factoryName'),'/ds_blob_historico_ventas_bin')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices',variables('factoryName'),'ls_blob_historico_practica3')]"
+      ],
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "ls_blob_historico_practica3",
+          "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "Binary",
+        "typeProperties": {
+          "location": {
+            "type": "AzureBlobStorageLocation",
+            "container": "historico",
+            "folderPath": "ventas"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(variables('factoryName'),'/ds_adls_raw_ventas_bin')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices',variables('factoryName'),'ls_adls_practica3')]"
+      ],
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "ls_adls_practica3",
+          "type": "LinkedServiceReference"
+        },
+        "parameters": {
+          "pDirectorio": {
+            "type": "string",
+            "defaultValue": "raw/ventas/historico"
+          }
+        },
+        "annotations": [],
+        "type": "Binary",
+        "typeProperties": {
+          "location": {
+            "type": "AzureBlobFSLocation",
+            "fileSystem": "datalake",
+            "folderPath": {
+              "value": "@dataset().pDirectorio",
+              "type": "Expression"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(variables('factoryName'),'/pl_blob_historico_to_adls_raw')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/datasets',variables('factoryName'),'ds_blob_historico_ventas_bin')]",
+        "[resourceId('Microsoft.DataFactory/factories/datasets',variables('factoryName'),'ds_adls_raw_ventas_bin')]"
+      ],
+      "properties": {
+        "activities": [
+          {
+            "name": "cp_ventas_historicas_to_raw",
+            "type": "Copy",
+            "dependsOn": [],
+            "policy": {
+              "timeout": "0.01:00:00",
+              "retry": 1,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": false,
+              "secureInput": false
+            },
+            "userProperties": [],
+            "typeProperties": {
+              "source": {
+                "type": "BinarySource",
+                "storeSettings": {
+                  "type": "AzureBlobStorageReadSettings",
+                  "recursive": false,
+                  "wildcardFileName": "ventas_*.csv",
+                  "deleteFilesAfterCompletion": false
+                }
+              },
+              "sink": {
+                "type": "BinarySink",
+                "storeSettings": {
+                  "type": "AzureBlobFSWriteSettings",
+                  "copyBehavior": "PreserveHierarchy"
+                }
+              },
+              "enableStaging": false
+            },
+            "inputs": [
+              {
+                "referenceName": "ds_blob_historico_ventas_bin",
+                "type": "DatasetReference"
+              }
+            ],
+            "outputs": [
+              {
+                "referenceName": "ds_adls_raw_ventas_bin",
+                "type": "DatasetReference",
+                "parameters": {
+                  "pDirectorio": {
+                    "value": "@concat('raw/ventas/historico/fecha_carga=',formatDateTime(utcNow(),'yyyy-MM-dd'),'/ejecucion=',formatDateTime(utcNow(),'yyyyMMdd_HHmmss'))",
+                    "type": "Expression"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "annotations": []
+      }
+    }
+  ],
+  "outputs": {
+    "blobAccount": {
+      "type": "string",
+      "value": "[variables('blobName')]"
+    },
+    "dataFactory": {
+      "type": "string",
+      "value": "[variables('factoryName')]"
+    },
+    "storageAccount": {
+      "type": "string",
+      "value": "[variables('storageName')]"
+    }
+  }
+}
