@@ -1,0 +1,9 @@
+// Crear cada medida por separado en Power BI Desktop.
+Facturación Total = SUM(ventas_mensual_categoria[facturacion_neta])
+
+Num Transacciones = SUM(kpi_segmento[transacciones])
+
+Ticket Medio = AVERAGE(ventas_mensual_categoria[ticket_medio])
+
+// Medida adicional: media ponderada por el número de ventas.
+Ticket Medio Ponderado = DIVIDE(SUM(ventas_mensual_categoria[facturacion_neta]), SUM(ventas_mensual_categoria[num_ventas]))

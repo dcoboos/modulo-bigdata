@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "00000000000000000003",
+  "position": {
+    "x": 240,
+    "y": 20,
+    "width": 330,
+    "height": 110,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ventas_mensual_categoria"
+                    }
+                  },
+                  "Property": "Facturación Total"
+                }
+              },
+              "queryRef": "ventas_mensual_categoria.Facturación Total",
+              "nativeQueryRef": "Facturación Total"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Facturación total'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

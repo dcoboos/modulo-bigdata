@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "00000000000000000005",
+  "position": {
+    "x": 240,
+    "y": 430,
+    "z": 5,
+    "height": 270,
+    "width": 500,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "treemap",
+    "query": {
+      "queryState": {
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ranking_productos"
+                    }
+                  },
+                  "Property": "producto"
+                }
+              },
+              "queryRef": "ranking_productos.producto",
+              "nativeQueryRef": "producto"
+            }
+          ]
+        },
+        "Group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ranking_productos"
+                    }
+                  },
+                  "Property": "categoria"
+                }
+              },
+              "queryRef": "ranking_productos.categoria",
+              "nativeQueryRef": "categoria",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ranking_productos"
+                    }
+                  },
+                  "Property": "Revenue Productos"
+                }
+              },
+              "queryRef": "ranking_productos.Revenue Productos",
+              "nativeQueryRef": "Revenue Productos"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Productos por facturación'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

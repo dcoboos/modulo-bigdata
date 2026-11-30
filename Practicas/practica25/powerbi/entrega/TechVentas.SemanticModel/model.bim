@@ -1,0 +1,372 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "es-ES",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "Servidor",
+        "expression": "\"PENDIENTE_WORKSPACE.azuredatabricks.net\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "b8035e26-0952-4a58-bd74-fb4fbd1d16a0"
+      },
+      {
+        "name": "RutaHTTP",
+        "expression": "\"/sql/1.0/clusters/PENDIENTE_CLUSTER\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "3e26c9db-3628-409c-ae24-6bfc4c7103fb"
+      },
+      {
+        "name": "Catalogo",
+        "expression": "\"databricks_techventas_daniel\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "6bb942fc-6942-4936-beac-920e3434235b"
+      }
+    ],
+    "sourceQueryCulture": "es-ES",
+    "tables": [
+      {
+        "name": "ventas_mensual_categoria",
+        "columns": [
+          {
+            "name": "anyo",
+            "dataType": "int64",
+            "lineageTag": "5e4471fe-975d-439c-8dc6-606a4a6aa995",
+            "sourceColumn": "anyo",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "mes",
+            "dataType": "int64",
+            "lineageTag": "e827f03a-5a74-4ce0-8858-3d60089fa11f",
+            "sourceColumn": "mes",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "trimestre",
+            "dataType": "int64",
+            "lineageTag": "395cc557-773e-402c-97a1-4e1b2b0c9638",
+            "sourceColumn": "trimestre",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "categoria",
+            "dataType": "string",
+            "lineageTag": "58cbbc23-f3f4-4ef1-a59b-d2a1b6597f3e",
+            "sourceColumn": "categoria",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "num_ventas",
+            "dataType": "int64",
+            "lineageTag": "00359e7c-56c0-4f98-a6e5-08a69ad3f771",
+            "sourceColumn": "num_ventas",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "unidades",
+            "dataType": "int64",
+            "lineageTag": "541fb760-e762-40aa-81a3-859e16c6e13f",
+            "sourceColumn": "unidades",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "facturacion_neta",
+            "dataType": "double",
+            "lineageTag": "e09c0eb5-73a9-4b45-97ee-5d2812e52d00",
+            "sourceColumn": "facturacion_neta",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "ticket_medio",
+            "dataType": "double",
+            "lineageTag": "f0a93285-a3f3-4e08-8bb3-e2c18e2b09c1",
+            "sourceColumn": "ticket_medio",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "descuentos",
+            "dataType": "double",
+            "lineageTag": "e2edd817-50b5-46ab-9bce-39c0eed0c272",
+            "sourceColumn": "descuentos",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "462f04da-d941-4907-8052-a5d82c6def08",
+        "measures": [
+          {
+            "name": "Facturación Total",
+            "expression": "SUM(ventas_mensual_categoria[facturacion_neta])",
+            "formatString": "€ #,##0.00",
+            "lineageTag": "ee35c17b-a769-42de-82a2-e5f6102ca4ad"
+          },
+          {
+            "name": "Ticket Medio",
+            "expression": "AVERAGE(ventas_mensual_categoria[ticket_medio])",
+            "formatString": "€ #,##0.00",
+            "lineageTag": "88a8a093-ed93-4952-a93d-0a03e518839e"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ventas_mensual_categoria",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Origen = Databricks.Catalogs(Servidor, RutaHTTP, [Catalog=Catalogo, Database=\"gold\"]),",
+                "    CatalogoDatos = Origen{[Name=Catalogo,Kind=\"Database\"]}[Data],",
+                "    Gold = CatalogoDatos{[Name=\"gold\",Kind=\"Schema\"]}[Data] ,",
+                "    Datos = Gold{[Name=\"ventas_mensual_categoria\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    Datos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "kpi_segmento",
+        "columns": [
+          {
+            "name": "segmento",
+            "dataType": "string",
+            "lineageTag": "4f83222c-da9a-463e-a0e0-acf50546bc62",
+            "sourceColumn": "segmento",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ciudad",
+            "dataType": "string",
+            "lineageTag": "0a14c5ea-3fef-4a37-8562-5b2cca5f2086",
+            "sourceColumn": "ciudad",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "transacciones",
+            "dataType": "int64",
+            "lineageTag": "6e4a5c1e-ae82-4f03-94a7-4ed641bf3742",
+            "sourceColumn": "transacciones",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "clientes_activos",
+            "dataType": "int64",
+            "lineageTag": "63e49e3c-afcf-47a9-93d8-3985ee1fdd81",
+            "sourceColumn": "clientes_activos",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "revenue_total",
+            "dataType": "double",
+            "lineageTag": "8f761a96-48cf-43e3-89f7-4fb313eeabee",
+            "sourceColumn": "revenue_total",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "pedido_medio",
+            "dataType": "double",
+            "lineageTag": "9d167499-deda-4bac-bd26-878165c95336",
+            "sourceColumn": "pedido_medio",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "clv_medio",
+            "dataType": "double",
+            "lineageTag": "5cd695bf-1441-490b-8aea-7973895593b7",
+            "sourceColumn": "clv_medio",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "db7efd5c-000c-49e4-9a4b-77a5e626d199",
+        "measures": [
+          {
+            "name": "Num Transacciones",
+            "expression": "SUM(kpi_segmento[transacciones])",
+            "formatString": "#,##0",
+            "lineageTag": "f16b32cb-177e-4aff-b8a5-1d81506ac46e"
+          },
+          {
+            "name": "Revenue Segmento",
+            "expression": "SUM(kpi_segmento[revenue_total])",
+            "formatString": "€ #,##0.00",
+            "lineageTag": "977b9e31-7306-4c04-b0f1-b46d95718157"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "kpi_segmento",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Origen = Databricks.Catalogs(Servidor, RutaHTTP, [Catalog=Catalogo, Database=\"gold\"]),",
+                "    CatalogoDatos = Origen{[Name=Catalogo,Kind=\"Database\"]}[Data],",
+                "    Gold = CatalogoDatos{[Name=\"gold\",Kind=\"Schema\"]}[Data] ,",
+                "    Datos = Gold{[Name=\"kpi_segmento\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    Datos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "ranking_productos",
+        "columns": [
+          {
+            "name": "producto",
+            "dataType": "string",
+            "lineageTag": "50fa61e3-0f52-4ff8-bff4-3542e2083813",
+            "sourceColumn": "producto",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "categoria",
+            "dataType": "string",
+            "lineageTag": "83e8d41f-0cf6-422c-a077-2df5f585bd80",
+            "sourceColumn": "categoria",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unidades_vendidas",
+            "dataType": "int64",
+            "lineageTag": "8d2a05c8-e1a0-4039-ae39-56df2f794e1d",
+            "sourceColumn": "unidades_vendidas",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "pedidos",
+            "dataType": "int64",
+            "lineageTag": "1c8d8b92-4ea2-433b-9dc9-154155209c1b",
+            "sourceColumn": "pedidos",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "revenue",
+            "dataType": "double",
+            "lineageTag": "9fbd80e4-665e-414d-bfc0-b9fd08da0fc4",
+            "sourceColumn": "revenue",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "precio_medio",
+            "dataType": "double",
+            "lineageTag": "59fbb66a-849f-4084-bdca-65de09b8a5e1",
+            "sourceColumn": "precio_medio",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "ranking",
+            "dataType": "int64",
+            "lineageTag": "6a5c31c0-eb4e-4ae7-9bba-3c0b0fa76063",
+            "sourceColumn": "ranking",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "2d33e31e-6b60-4e28-a229-8da37024a089",
+        "measures": [
+          {
+            "name": "Revenue Productos",
+            "expression": "SUM(ranking_productos[revenue])",
+            "formatString": "€ #,##0.00",
+            "lineageTag": "67dcc6d8-5fc7-4c45-9dcb-3dcd21fb0bbf"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ranking_productos",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Origen = Databricks.Catalogs(Servidor, RutaHTTP, [Catalog=Catalogo, Database=\"gold\"]),",
+                "    CatalogoDatos = Origen{[Name=Catalogo,Kind=\"Database\"]}[Data],",
+                "    Gold = CatalogoDatos{[Name=\"gold\",Kind=\"Schema\"]}[Data] ,",
+                "    Datos = Gold{[Name=\"ranking_productos\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    Datos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "ventas_canal",
+        "columns": [
+          {
+            "name": "canal",
+            "dataType": "string",
+            "lineageTag": "bd9cf6fb-0b46-4c7f-a945-a40046e08e28",
+            "sourceColumn": "canal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mes",
+            "dataType": "int64",
+            "lineageTag": "38b99e9e-74e9-4f7d-a923-2189bc99a2f0",
+            "sourceColumn": "mes",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "ventas",
+            "dataType": "int64",
+            "lineageTag": "8c0ee100-be79-4c42-b020-bf2fd4edd33c",
+            "sourceColumn": "ventas",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "facturacion",
+            "dataType": "double",
+            "lineageTag": "c1e4d1d1-1014-45b1-8872-156f684baddf",
+            "sourceColumn": "facturacion",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "ticket_medio",
+            "dataType": "double",
+            "lineageTag": "e156cab8-96d4-44b1-aabd-7d80184ec667",
+            "sourceColumn": "ticket_medio",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "d8178cfa-e4a5-4094-aa76-13e983b73394",
+        "measures": [
+          {
+            "name": "Facturación Canal",
+            "expression": "SUM(ventas_canal[facturacion])",
+            "formatString": "€ #,##0.00",
+            "lineageTag": "ba3bbbf9-c6c8-4089-99fd-290a56e65666"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ventas_canal",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Origen = Databricks.Catalogs(Servidor, RutaHTTP, [Catalog=Catalogo, Database=\"gold\"]),",
+                "    CatalogoDatos = Origen{[Name=Catalogo,Kind=\"Database\"]}[Data],",
+                "    Gold = CatalogoDatos{[Name=\"gold\",Kind=\"Schema\"]}[Data] ,",
+                "    Datos = Gold{[Name=\"ventas_canal\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    Datos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

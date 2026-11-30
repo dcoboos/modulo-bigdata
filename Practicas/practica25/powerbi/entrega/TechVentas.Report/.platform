@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Dashboard_TechVentas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d6f6521b-5ac4-40fc-8d78-ba6304c29259"
+  }
+}

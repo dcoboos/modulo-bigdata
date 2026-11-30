@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "00000000000000000006",
+  "position": {
+    "x": 760,
+    "y": 150,
+    "z": 4,
+    "height": 260,
+    "width": 500,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "kpi_segmento"
+                    }
+                  },
+                  "Property": "segmento"
+                }
+              },
+              "queryRef": "kpi_segmento.segmento",
+              "nativeQueryRef": "segmento",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "kpi_segmento"
+                    }
+                  },
+                  "Property": "ciudad"
+                }
+              },
+              "queryRef": "kpi_segmento.ciudad",
+              "nativeQueryRef": "ciudad"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "kpi_segmento"
+                    }
+                  },
+                  "Property": "Revenue Segmento"
+                }
+              },
+              "queryRef": "kpi_segmento.Revenue Segmento",
+              "nativeQueryRef": "Revenue Segmento"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue por segmento y ciudad'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

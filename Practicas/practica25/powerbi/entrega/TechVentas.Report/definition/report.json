@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {},
+  "settings": {
+    "useEnhancedTooltips": false
+  },
+  "linguisticSchemaSyncVersion": 2,
+  "annotations": [
+    {
+      "name": "Estado",
+      "value": "Pendiente de configurar la conexión y actualizar datos reales de Azure."
+    }
+  ]
+}

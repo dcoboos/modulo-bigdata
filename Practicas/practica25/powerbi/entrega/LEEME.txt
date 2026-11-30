@@ -1,0 +1,4 @@
+Proyecto fuente abierto y comprobado en Power BI Desktop.
+Los nueve visuales y cuatro tablas están definidos; todavía no hay datos cargados.
+Configurar Servidor, RutaHTTP y Catalogo cuando esté disponible el cluster Azure.
+Actualizar los datos y guardar el PBIX de la raíz antes de entregar.

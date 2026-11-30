@@ -1,0 +1,19 @@
+*.token
+*.pat
+*.secret
+*.dbc
+~$*
+.DS_Store
+.bsp/
+.metals/
+.scala-build/
+.vscode/
+.databrickscfg
+.env
+
+.validation/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Borrador inicial del proyecto; la versión válida está en powerbi/entrega
+powerbi/proyecto/

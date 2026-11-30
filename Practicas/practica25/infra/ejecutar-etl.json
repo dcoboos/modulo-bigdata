@@ -1,0 +1,15 @@
+{
+  "run_name": "Practica25_ETL_TechVentas",
+  "tasks": [
+    {
+      "task_key": "etl_techventas",
+      "existing_cluster_id": "1130-153845-zifmn6w3",
+      "notebook_task": {
+        "notebook_path": "/Users/daniel.cobos@tajamar365.com/curso-scala/etl-techventas/ETL_TechVentas",
+        "source": "WORKSPACE"
+      },
+      "timeout_seconds": 1800
+    }
+  ],
+  "timeout_seconds": 1800
+}

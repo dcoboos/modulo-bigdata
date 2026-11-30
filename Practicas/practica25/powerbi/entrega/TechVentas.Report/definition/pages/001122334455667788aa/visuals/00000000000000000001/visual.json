@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "00000000000000000001",
+  "position": {
+    "x": 760,
+    "y": 430,
+    "z": 6,
+    "height": 270,
+    "width": 500,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "areaChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ventas_canal"
+                    }
+                  },
+                  "Property": "mes"
+                }
+              },
+              "queryRef": "ventas_canal.mes",
+              "nativeQueryRef": "mes",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ventas_canal"
+                    }
+                  },
+                  "Property": "canal"
+                }
+              },
+              "queryRef": "ventas_canal.canal",
+              "nativeQueryRef": "canal"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ventas_canal"
+                    }
+                  },
+                  "Property": "Facturación Canal"
+                }
+              },
+              "queryRef": "ventas_canal.Facturación Canal",
+              "nativeQueryRef": "Facturación Canal"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Facturación por canal'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

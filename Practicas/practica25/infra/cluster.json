@@ -1,0 +1,25 @@
+{
+  "cluster_id": "1130-153845-zifmn6w3",
+  "cluster_name": "curso-scala-etl",
+  "spark_version": "16.4.x-scala2.13",
+  "node_type_id": "Standard_D4as_v7",
+  "autotermination_minutes": 30,
+  "num_workers": 0,
+  "spark_conf": {
+    "spark.databricks.cluster.profile": "singleNode",
+    "spark.master": "local[*, 4]"
+  },
+  "custom_tags": {
+    "ResourceClass": "SingleNode"
+  },
+  "data_security_mode": "SINGLE_USER",
+  "single_user_name": "daniel.cobos@tajamar365.com",
+  "runtime_engine": "STANDARD",
+  "azure_attributes": {
+    "availability": "ON_DEMAND_AZURE",
+    "first_on_demand": 1,
+    "spot_bid_max_price": -1
+  },
+  "kind": "CLASSIC_PREVIEW",
+  "is_single_node": true
+}
