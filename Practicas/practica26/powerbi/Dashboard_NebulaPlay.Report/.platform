@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Dashboard_NebulaPlay"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6bea8644-0616-49f7-977b-e16aeee0c26e"
+  }
+}

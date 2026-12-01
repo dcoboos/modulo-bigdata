@@ -1,0 +1,62 @@
+{
+  "ejecucion": "Windows, Python 3.11, Java 17, Apache Spark 4.0.1 local[3]",
+  "notebooks": [
+    {
+      "notebook": "01_generacion_datos.ipynb",
+      "celdas_ejecutadas": 8
+    },
+    {
+      "notebook": "02_bronze.ipynb",
+      "celdas_ejecutadas": 7
+    },
+    {
+      "notebook": "03_silver.ipynb",
+      "celdas_ejecutadas": 9
+    },
+    {
+      "notebook": "04_gold.ipynb",
+      "celdas_ejecutadas": 10
+    },
+    {
+      "notebook": "05_features_churn.ipynb",
+      "celdas_ejecutadas": 9
+    },
+    {
+      "notebook": "06_modelo_churn.ipynb",
+      "celdas_ejecutadas": 13
+    }
+  ],
+  "figuras": 8,
+  "capturas": 3,
+  "paginas_pbix": [
+    "Negocio",
+    "Contenido y soporte",
+    "Riesgo de baja"
+  ],
+  "pbix_sha256": "970906aaf3788cac0ca8676d3581160ed9f95eecd7502741eb2fd3a077307d91",
+  "metricas": [
+    {
+      "modelo": "Regresión logística",
+      "auc_roc": 0.821,
+      "auc_pr": 0.215,
+      "precision": 0.122,
+      "recall": 0.78,
+      "f1": 0.211,
+      "precision_top10": 0.2,
+      "recall_top10": 0.41,
+      "lift_top10": 4.104
+    },
+    {
+      "modelo": "GBT",
+      "auc_roc": 0.843,
+      "auc_pr": 0.273,
+      "precision": 0.14,
+      "recall": 0.74,
+      "f1": 0.236,
+      "precision_top10": 0.237,
+      "recall_top10": 0.485,
+      "lift_top10": 4.854
+    }
+  ],
+  "nota": "El clúster Docker de tres workers está configurado; los resultados incluidos se ejecutaron en modo local."
+}

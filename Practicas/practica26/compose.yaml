@@ -1,0 +1,31 @@
+name: practica26
+x-spark: &spark
+  image: nebulaplay-spark:4.0.1
+  build: .
+  volumes:
+    - ./datos:/opt/datos
+    - .:/workspace
+services:
+  spark-master:
+    <<: *spark
+    hostname: spark-master
+    command: ["spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master", "--webui-port", "8080"]
+    ports: ["8080:8080"]
+  spark-worker-1:
+    <<: *spark
+    command: ["spark-class", "org.apache.spark.deploy.worker.Worker", "--cores", "1", "--memory", "1g", "spark://spark-master:7077"]
+    depends_on: [spark-master]
+  spark-worker-2:
+    <<: *spark
+    command: ["spark-class", "org.apache.spark.deploy.worker.Worker", "--cores", "1", "--memory", "1g", "spark://spark-master:7077"]
+    depends_on: [spark-master]
+  spark-worker-3:
+    <<: *spark
+    command: ["spark-class", "org.apache.spark.deploy.worker.Worker", "--cores", "1", "--memory", "1g", "spark://spark-master:7077"]
+    depends_on: [spark-master]
+  jupyter:
+    <<: *spark
+    hostname: jupyter
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--no-browser", "--allow-root", "--ServerApp.token=spark", "--ServerApp.root_dir=/workspace/notebooks"]
+    ports: ["8888:8888", "4040:4040"]
+    depends_on: [spark-master, spark-worker-1, spark-worker-2, spark-worker-3]

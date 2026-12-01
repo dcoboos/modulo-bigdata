@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Dashboard_NebulaPlay"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "70325a08-cfb2-48fc-b472-b985128ca21d"
+  }
+}

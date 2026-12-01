@@ -1,0 +1,24 @@
+// Tabla kpi_mensual
+MRR último mes =
+VAR ultimo = MAX ( kpi_mensual[mes] )
+RETURN CALCULATE ( SUM ( kpi_mensual[mrr_eur] ), kpi_mensual[mes] = ultimo )
+
+Clientes activos =
+VAR ultimo = MAX ( kpi_mensual[mes] )
+RETURN CALCULATE ( SUM ( kpi_mensual[activos_fin] ), kpi_mensual[mes] = ultimo )
+
+MRR vs año anterior % =
+VAR ultimo = MAX ( kpi_mensual[mes] )
+VAR actual = CALCULATE ( SUM ( kpi_mensual[mrr_eur] ), kpi_mensual[mes] = ultimo )
+VAR anterior = CALCULATE ( SUM ( kpi_mensual[mrr_eur] ), kpi_mensual[mes] = EDATE ( ultimo, -12 ) )
+RETURN DIVIDE ( actual - anterior, anterior )
+
+Churn medio % = AVERAGE ( kpi_mensual[tasa_churn_pct] ) / 100
+
+// Tabla kpi_pais_plan
+ARPU = DIVIDE ( SUM ( kpi_pais_plan[mrr_eur] ), SUM ( kpi_pais_plan[clientes_pagadores] ) )
+
+// Tabla riesgo_churn
+Clientes en riesgo alto = CALCULATE ( COUNTROWS ( riesgo_churn ), riesgo_churn[segmento_riesgo] = "Alto" )
+
+MRR en riesgo alto = CALCULATE ( SUM ( riesgo_churn[importe_medio_eur_90d] ), riesgo_churn[segmento_riesgo] = "Alto" )

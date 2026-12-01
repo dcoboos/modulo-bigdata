@@ -1,0 +1,10 @@
+datos/
+.ipynb_checkpoints/
+__pycache__/
+*.log
+metastore_db/
+derby.log
+.venv/
+.runtime/
+powerbi/*.SemanticModel/.pbi/
+powerbi/*.Report/.pbi/
