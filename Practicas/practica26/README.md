@@ -1,13 +1,5 @@
 # Práctica 26 · NébulaPlay
 
-Solución preparada a partir del enunciado: seis notebooks con 56 celdas de código, clúster de tres workers, ejecución secuencial, validación de artefactos, medidas DAX y función de importación de Power Query.
-
-**Estado real:** seis notebooks ejecutados con sus salidas reales, catálogo comprobado (6 tablas Bronze, 7 Silver, 7 Gold y 4 ML), ocho gráficos, CSV, modelo entrenado, métricas y conclusiones generados. La ejecución se hizo en Windows con Spark `local[3]`; la configuración Docker de tres workers queda incluida para reproducir el clúster del enunciado. Las cifras se han calculado ejecutando el código.
-
-El informe final está en `Dashboard_NebulaPlay.pbix`, con los datos incrustados. El proyecto editable está en `powerbi/Dashboard_NebulaPlay.pbip`; sus tres páginas se han abierto y comprobado en Power BI Desktop. Las capturas JPG están en `powerbi/capturas`. El paquete `Practica26_NebulaPlay.zip` reúne los entregables y el código, sin el entorno virtual ni los datos raw. Consulta [ENTORNO.md](ENTORNO.md) para repetir la ejecución local.
-
-Resultados: MRR de agosto de 2026 de **93.655,44 EUR**, **8.946 clientes activos**, AUC-ROC del GBT **0,843**, AUC-PR (integración de la curva en sklearn) **0,273** y **843 clientes de riesgo alto**. El evaluador PR de Spark devuelve aproximadamente **0,271**, por su método de integración. [CONCLUSIONES.md](CONCLUSIONES.md) contiene el análisis de la subida de precio y la propuesta de retención.
-
 ## Ejecutar
 
 Instalar y arrancar Docker Desktop con contenedores Linux. Reservar memoria suficiente para tres executors de 1 GB, un driver de 2 GB y los servicios (se aconsejan al menos 8 GB disponibles para Docker). Desde PowerShell, en esta carpeta:
@@ -51,4 +43,3 @@ Los notebooks ya están creados. Este comando los reconstruye y borra sus salida
 powershell -NoProfile -ExecutionPolicy Bypass -File .\preparar-notebooks.ps1 -Enunciado 'C:\Users\danny\Downloads\practica-26-dengeki-senmetsusen.md'
 ```
 
-La copia del enunciado está en `referencia/enunciado.md`. Sus imágenes relativas no venían adjuntas y no se han reproducido.
