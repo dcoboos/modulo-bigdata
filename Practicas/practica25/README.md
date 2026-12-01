@@ -2,9 +2,6 @@
 
 Pipeline de TechVentas S.L.: generación reproducible de 100 clientes, 20 productos y 2000 ventas de 2024; arquitectura Medallion; Delta Lake; Unity Catalog y análisis en Power BI.
 
-## Estado de la entrega
-
-Workspace Azure desplegado: databricks-techventas-daniel, Hybrid Premium, France Central, grupo rg-databricks-curso. Código preparado y revisado estáticamente. Cluster curso-scala-etl configurado con Runtime 16.4 LTS / Scala 2.13, Single node y terminación a los 30 minutos. El arranque en France Central está bloqueado por cuota de CPU de la familia DAv7 (límite 0, necesarios 4). Notebook único y cinco notebooks importados en Databricks. Pendiente de resolver la cuota/región, ejecutar el ETL, cargar datos en el PBIX y publicar en GitHub. No se incluyen resultados ni capturas de ejecuciones que no se hayan realizado.
 
 ## Archivos
 
